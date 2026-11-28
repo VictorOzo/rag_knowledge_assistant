@@ -11,3 +11,6 @@ uploads/
 logs/
 *.log
 coverage/
+.venv*/
+*.db-wal
+*.db-shm

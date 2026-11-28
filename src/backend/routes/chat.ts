@@ -114,9 +114,14 @@ function getClientIp(c: Context): string {
   return "unknown";
 }
 
-function isSmallTalk(message: string): boolean {
-  const m = message.trim().toLowerCase();
+export function isSmallTalk(message: string): boolean {
+  const m = message
+    .trim()
+    .toLowerCase()
+    .replace(/[!?.,]+$/g, "");
+
   if (m.length <= 2) return true;
+
   const smallTalk = [
     "hi",
     "hello",
@@ -129,9 +134,11 @@ function isSmallTalk(message: string): boolean {
     "thanks",
     "thank you",
   ];
-  return smallTalk.some(
-    (s) => m === s || m.startsWith(s + " ") || m.includes(s),
-  );
+
+  // Long messages are real questions, even if they start with a greeting.
+  if (m.split(/\s+/).length > 4) return false;
+
+  return smallTalk.some((s) => m === s || m.startsWith(s + " "));
 }
 
 function buildRagContext(
