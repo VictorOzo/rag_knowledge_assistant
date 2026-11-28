@@ -1,6 +1,8 @@
 node_modules/
 dist/
 .env
+chroma/
+chroma_db/
 chroma_data/
 uploads/
 *.db
